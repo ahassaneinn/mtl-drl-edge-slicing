@@ -23,9 +23,8 @@ definition of the split, features, slice catalogue, prices, SLA targets, seeds a
 If you change a setting, change it in both copies.
 
 ## Dataset
-We use the **GAViST5G** dataset (5G gaming and video-streaming traffic). The aggregated
-version is on Kaggle:
-https://www.kaggle.com/datasets/ahassanein/aggregated-gaming-and-video-streaming-traffic-for-5g
+We use the **GAViST5G** dataset, described in
+[Descriptor: Gaming and Video Streaming Traffic for 5G Dataset (GAViST5G)](https://ieeexplore.ieee.org/document/11011659).
 
 The code expects the file `CombinedALLSerGeoFixedGRTTSrcLoad.csv`. Put it in `data/`, or set the
 `EDGE_SLICE_DATASET` environment variable to its path. The services used are Netflix, YouTube and
@@ -77,4 +76,4 @@ table (SLA targets: video ≤ 5%, gaming ≤ 2% of flows violated).
   `setup_vm.sh`); Python packages in `simulation/python/requirements-linux.txt`.
 
 ## License
-Apache License 2.0, see [LICENSE](LICENSE). The dataset has its own license; see its Kaggle page.
+Apache License 2.0, see [LICENSE](LICENSE). The dataset has its own license; see its descriptor.
