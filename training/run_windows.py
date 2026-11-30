@@ -286,7 +286,7 @@ def _env_report():
         raise SystemExit(f"Missing packages: {' '.join(missing)}  ->  pip install "
                          + " ".join("scikit-learn" if m == "sklearn" else m for m in missing))
     if not Path(C.DATASET_CSV).exists():
-        raise SystemExit("Fix DATASET_CSV in config.py first")
+        raise SystemExit("Dataset not found: put the .csv in data/ or set EDGE_SLICE_DATASET")
 
 
 def main():

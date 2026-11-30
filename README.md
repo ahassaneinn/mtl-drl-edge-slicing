@@ -26,8 +26,8 @@ If you change a setting, change it in both copies.
 We use the **GAViST5G** dataset, described in
 [Descriptor: Gaming and Video Streaming Traffic for 5G Dataset (GAViST5G)](https://ieeexplore.ieee.org/document/11011659).
 
-The code expects the file `CombinedALLSerGeoFixedGRTTSrcLoad.csv`. Put it in `data/`, or set the
-`EDGE_SLICE_DATASET` environment variable to its path. The services used are Netflix, YouTube and
+Put the dataset `.csv` file in `data/` (any file name; it should be the only `.csv` there), or set
+the `EDGE_SLICE_DATASET` environment variable to its path. The services used are Netflix, YouTube and
 Prime Video (video) and Valorant, League of Legends and Teamfight Tactics (gaming).
 
 ## Replicating the results

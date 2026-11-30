@@ -16,10 +16,18 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 ON_WINDOWS = sys.platform.startswith("win")
+
+
+def _default_dataset(folder: Path, fallback: str = "dataset.csv") -> Path:
+    """The single .csv file in `folder` (any name); if there is none or more than one,
+    `folder/<fallback>` (then set EDGE_SLICE_DATASET to the file you want)."""
+    hits = sorted(folder.glob("*.csv")) if folder.is_dir() else []
+    return hits[0] if len(hits) == 1 else folder / fallback
+
+
 if ON_WINDOWS:
-    # Default: <repo>/data/CombinedALLSerGeoFixedGRTTSrcLoad.csv. Override with EDGE_SLICE_DATASET.
-    DATASET_CSV = Path(os.environ.get(
-        "EDGE_SLICE_DATASET", ROOT.parent / "data" / "CombinedALLSerGeoFixedGRTTSrcLoad.csv"))
+    # Default: the only .csv in <repo>/data/. Override with EDGE_SLICE_DATASET.
+    DATASET_CSV = Path(os.environ.get("EDGE_SLICE_DATASET", _default_dataset(ROOT.parent / "data")))
     # Outside the repo (and outside any synced folder such as Dropbox/OneDrive) on purpose:
     # syncing a live SQLite study and thousands of model files can lock or corrupt them
     # mid-run. Override with the EDGE_SLICE_OUTPUT_DIR variable.
@@ -28,7 +36,8 @@ if ON_WINDOWS:
     NS3_DIR = None
 else:
     NS3_DIR = ROOT.parent                  # simulation/python is copied to <ns-3 root>/edge_slice
-    DATASET_CSV = NS3_DIR / "scratch" / "CombinedALLSerGeoFixedGRTTSrcLoad.csv"
+    # setup_vm.sh copies the dataset here as dataset.csv. Override with EDGE_SLICE_DATASET.
+    DATASET_CSV = Path(os.environ.get("EDGE_SLICE_DATASET", NS3_DIR / "scratch" / "dataset.csv"))
     ARTIFACTS_DIR = ROOT / "artifacts"     # copy of Windows outputs/split and outputs/mtl
     OUTPUT_DIR = ROOT / "outputs"          # agent logs, ns-3 flow logs, results
 

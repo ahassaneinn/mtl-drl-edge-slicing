@@ -5,7 +5,7 @@ Runs on Ubuntu. Needs the dataset and the outputs of `../training` (`split/` and
 ## 1. One-time setup (about 30-60 min, mostly the ns-3 + 5G-LENA build)
 ```
 cd <repo>/simulation
-bash setup_vm.sh --artifacts <path to training outputs> --dataset <path to CombinedALLSerGeoFixedGRTTSrcLoad.csv>
+bash setup_vm.sh --artifacts <path to training outputs> --dataset <path to the dataset .csv>
 ```
 `<path to training outputs>` is the folder that holds `split/` and `mtl/` (by default
 `%USERPROFILE%\edge_slice_runs\outputs` on the training machine; copy it over first).

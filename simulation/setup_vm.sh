@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # One-time setup of the simulation environment (Ubuntu).
 #
-#   bash setup_vm.sh --artifacts /path/to/edge_slice_runs/outputs --dataset /path/to/CombinedALLSerGeoFixedGRTTSrcLoad.csv
+#   bash setup_vm.sh --artifacts /path/to/edge_slice_runs/outputs --dataset /path/to/your_dataset.csv
 #
 # Creates a separate, pinned ns-3 tree:
 #   $NS3_DIR (default ~/ns-3-edge-slice) = ns-3.48 + 5G-LENA nr v5.1 in contrib/nr, optimized build
 #   $NS3_DIR/scratch/orchestrator.cc            the scenario
-#   $NS3_DIR/scratch/CombinedALL...csv           the dataset (config.DATASET_CSV)
+#   $NS3_DIR/scratch/dataset.csv                 the dataset (config.DATASET_CSV)
 #   $NS3_DIR/edge_slice/                              the Linux Python code (run_linux.py, agents, evaluation)
 #   $NS3_DIR/edge_slice/artifacts/{split,mtl}          copied from the Windows outputs (--artifacts)
 #   ~/edge-slice-venv                                 Python virtual environment
@@ -54,7 +54,7 @@ if [[ -n "$ARTIFACTS" ]]; then
   rsync -a --exclude 'bo' "$ARTIFACTS/mtl" "$NS3_DIR/edge_slice/artifacts/"
 fi
 if [[ -n "$DATASET" ]]; then
-  cp "$DATASET" "$NS3_DIR/scratch/"
+  cp "$DATASET" "$NS3_DIR/scratch/dataset.csv"
 fi
 
 echo "== build (optimized; the first build takes a while)"
