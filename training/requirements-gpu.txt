@@ -1,0 +1,14 @@
+# Native-Windows GPU (TensorFlow 2.10 is the last release with Windows GPU support).
+# conda create -n edge-slice python=3.10 -y && conda activate edge-slice
+# conda install -c conda-forge cudatoolkit=11.2 cudnn=8.1.0 -y
+# pip install -r requirements-gpu.txt
+tensorflow==2.10.1
+numpy<1.24
+pandas<2.1
+scipy<1.12
+scikit-learn<1.4
+optuna>=3.6,<4.1
+tf2onnx==1.12.1
+onnx<1.14
+onnxruntime<1.16
+protobuf>=3.9.2,<3.20

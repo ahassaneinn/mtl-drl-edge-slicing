@@ -1,0 +1,2 @@
+# Keep Unix line endings for shell scripts so setup_vm.sh runs on Linux after a Windows checkout
+*.sh text eol=lf

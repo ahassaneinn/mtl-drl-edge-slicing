@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Data and run outputs (never committed)
+data/*
+!data/README.md
+outputs/
+artifacts/
+*.sqlite3
+*.keras
+*.h5
+*.onnx
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,11 @@
+# CPU-only (no NVIDIA GPU), any recent Python 3.10-3.12
+# conda create -n edge-slice python=3.11 -y && conda activate edge-slice
+# pip install -r requirements-cpu.txt
+tensorflow>=2.15,<2.17
+numpy
+pandas
+scipy
+scikit-learn
+optuna>=3.6
+tf2onnx
+onnxruntime
